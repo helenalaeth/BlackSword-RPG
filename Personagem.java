@@ -21,7 +21,7 @@ public class Personagem {
 	void ataque(Personagem x) {
 		
 		int dano = gerador.nextInt(11) + 5; //gera um dano de 0 a 10 + 5
-		x.receberDano(dano,this,"espadada");
+		x.receberDano(dano,this,"espadada"); //o personagem recebido nessa função ira receber o dano. o this passado é o objeto que chamou a função ataque
 
 	}
 	
@@ -51,11 +51,11 @@ public class Personagem {
 	void receberDano(int dano, Personagem atacante, String nomeAtaque) {
 		
 		
-		if (this.defesa == true) {
+		if (this.defesa == true) { //se a defesa da vitima estiver ativa o dano causado é reduzido pela metade
 
-	
+
 		    dano = dano / 2;  
-		    System.out.println(this.nome +" defende e amortece a " + nomeAtaque + " de "+ atacante.nome + " pela metade! " +this.nome +" recebe apenas " + dano + " de dano");
+		    System.out.println(this.nome + " defende e amortece a " + nomeAtaque + " de "+ atacante.nome + " pela metade! " +this.nome +" recebe apenas " + dano + " de dano");
 
 		    //o escudo quebra
 		    this.defesa = false; 
@@ -66,10 +66,10 @@ public class Personagem {
 			
 		}
 		
-		vida -= dano;
+		vida -= dano; //atualizando a vida do personagem
 		
 		
-		if (vida<0) {
+		if (vida<0) { //verificação para não ficar negativa
 			vida = 0;
 		}
 		

@@ -8,30 +8,31 @@ public class Main {
 		
 		System.out.println("Welcome to Blacksword! Enter the hero's name:");
 		
-		Heroi heroi = new Heroi(sc.nextLine());
+		Heroi heroi = new Heroi(sc.nextLine()); //criando o heroi e o inimigo com seus nomes
 		Inimigo inimigo = new Inimigo("Sawren");
 		
 		
-		while(heroi.estaVivo() && inimigo.estaVivo()) {
+		while(heroi.estaVivo() && inimigo.estaVivo()) { // enquanto ambos estiverem vivos
 			
 
 			
-			heroi.escolherAcao(inimigo);
+				heroi.escolherAcao(inimigo);  //vez do heroi
 			
-			if(!inimigo.estaVivo()) {
+			if(!inimigo.estaVivo()) { //se apos a vez do heroi o inimigo esta morto, sai do loop para que ele nao efetue mais uma jogada
 				
 				break;
 			}
 			
-				
-			
-				inimigo.jogadaInimiga(heroi);
+	
+				inimigo.jogadaInimiga(heroi); //vez do inimigo
 				
 				System.out.println(heroi.nome + " -> HP: " + heroi.vida + " | " + inimigo.nome + " -> HP: " + inimigo.vida);
 				System.out.println(heroi.nome + " -> Mana: " + heroi.mana + " | " + inimigo.nome + " -> Mana: " + inimigo.mana);
 	            System.out.println("--------------------------------");
 			}
 		
+		
+		//fim do loop, se o heroi esta vivo, o jogo esta ganho
 		if(heroi.estaVivo()) {
             System.out.println("PARABÉNS! VOCÊ VENCEU!");
         } else {

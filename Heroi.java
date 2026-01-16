@@ -10,11 +10,11 @@ public class Heroi extends Personagem {
 	
 
 	
-	void escolherAcao(Personagem inimigo){
+	void escolherAcao(Personagem inimigo){ //recebe o objeto personagem inimigo
 		
-		this.defesa = false;
+		this.defesa = false; //remove a defesa para nao atacar com a defesa ativa
 		char escolha;
-		boolean turnoValido = false;
+		boolean turnoValido = false; //mesma logica do inimigo
 	
 	do { 	
 		
@@ -33,7 +33,7 @@ public class Heroi extends Personagem {
 			
 		case 'M':
 
-			if(ataqueMagico(inimigo) == true) {
+			if(ataqueMagico(inimigo) == true) { 
 				turnoValido = true;
 				
 			}else {
@@ -52,9 +52,9 @@ public class Heroi extends Personagem {
 			break;
 			
 		default:
-			System.out.println("Invalid option, try again!"); //nao muda a variavel booleana que faz sair do loop
+			System.out.println("Invalid option, try again!"); //a variavel booleana do loop continua falsa para que entre novamente no loop caso caia no default (letra errada digitada)
 			
-			System.out.println("---Your turn---");
+			System.out.println("---Your turn---"); 
 			System.out.println("What will you do?");		
 			System.out.println("A - Attack   | M - Magic Attack |  D - Defense");
 		}
@@ -62,7 +62,7 @@ public class Heroi extends Personagem {
 
 	}
 
-			while(turnoValido == false);
+			while(turnoValido == false); 
 			
 		
 		
